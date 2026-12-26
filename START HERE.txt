@@ -1,0 +1,106 @@
+# PoB: Passive Aggressive | Windows x64 | Release candidate 3
+
+This is an unofficial portable build based on Path of Building Community for
+PoE2 0.28.1 with custom optimiser tools and 1.0 tree data. It runs locally.
+No AI subscription or agent is required to optimise a build.
+
+## Start here
+
+1. Extract the entire ZIP to a short, writable folder such as Documents\PoB-RC3.
+   Keep the launcher, runtime, src and manifest together. Run PoB - Passive Aggressive.exe.
+   The launcher is unsigned. Only run a copy from a source you trust.
+2. Open a build or use Ctrl+I to import one. Save As a working copy. Check
+   character level, campaign rewards, ascendancy, active weapon set, main
+   skill, gear, gems and configuration. Open the issue count to review warnings.
+3. Use Ctrl+K to find commands. On the tree, Ctrl+click allocated passives
+   to lock or unlock them. Use Analyse > Manage build locks for other locks.
+4. Open Tree > Optimise. Help is beside Cancel. Show Node Power is optional.
+
+## Moving from RC2
+
+Campaign rewards now live on the passive tree. Older 1.0 builds with saved
+quest settings migrate those choices on load when no native reward nodes are
+present. Check campaign nodes against your character before judging changes.
+Keep the previous XML until you have verified your new save. The upstream
+calculation and game data update can change results even on the same gear.
+
+## A first optimisation
+
+Suppose you want more effective hit pool while keeping nearly all your coverage.
+In Goals, load EHP + defences or EHP + banner support. Loading a preset
+replaces the list. Review every row. Add Presence radius if applicable and set
+Minimum to 95 in percentage mode. A starting radius of 12 m then requires
+at least 11.4 m. Use Flat for a specific floor in metres.
+
+Minimum sets a floor. Maintain keeps at least the starting value. Maximum
+sets a ceiling, useful for ticks. Maximise and Minimise reward changes in
+the chosen direction. Prefer rewards progress up to a target. The main
+objective has weight 100. Weights change ranking and cannot enforce a floor.
+
+In Restrictions, protect equipment, essential passives and required stats.
+For banners check fresh and replacement ticks independently. Replacement
+refunds are estimates. Verify them in game. Check one-banner coverage if
+that is how you play. Presence, banner radius and ally magnitude differ.
+
+In Search, start with Balanced and depth 5. The optimiser has its own depth
+setting. Leave Target level blank for your current level. Use Owned to
+restrict jewels to your collection or Off to skip jewel swaps. The default
+Realistic can generate two-affix plans. Budget, High-end and Theoretical
+allow one, three and four affixes respectively. Planned items exist only
+in PoB. The client does not check live prices or purchase anything.
+
+Choose Tree and jewels first. Whole build also considers equipment and
+supports. Run optimisation opens a preview. Review losses, the weakest max
+hit, resource costs, recovery, skill requirements and Plan details. A higher
+score can hide a loss that matters to you. Use Save as new tree for eligible
+plans and save the build to keep it. Trees share gear, skills, level and
+inventory. For changes to shared settings, use a separate build copy.
+History holds the last ten successful searches on this tree in this session.
+After editing the build, rerun a stale preview before applying.
+
+## When you want to go further
+
+- Analyse > Build diagnostics checks requirements and suspicious allocations.
+  Balance attributes previews travel-node choices. Discover clusters finds
+  distant routes. Check the cost of refunding points to fund those routes.
+- Exhaustive samples more rebuilds and can take minutes. It can miss upgrades.
+  The separate radius setting controls eligible sockets for Time-Lost and
+  From Nothing. Fast checks up to two per jewel, Balanced five, Exhaustive all
+  within depth. A locked socket or impossible floor can rule out every plan.
+- If no plans qualify, compare current values with the limits. Test one
+  change at a time on a copy. Check cancellation and errors separately.
+- Click sidebar headings to collapse sections. Shift-click toggles groups.
+  Right-click stats to pin, hide or add supported goals. Right-click a
+  heading to restore hidden rows. Ctrl+M manages passive trees.
+- Compare damage per skill. Check mana per use and attack rate together.
+  On-kill recovery can disappear on a boss. Check maximum hits separately
+  from repeated hits. Verify inferred affinity tags with advanced item text.
+
+## Files, privacy and updates
+
+Keep backups of src\Builds and src\Settings.xml before moving or updating.
+Extract future versions into a fresh folder. Copy builds across with the app
+closed.
+
+The footer checks the official PoB master manifest at startup and every 12
+hours. Press Ctrl+U or click the update button for status. Download for review
+fetches the upstream source archive from GitHub and verifies changed files.
+Allow about 1 GB of free disk space. Review update > Copy for agent gives a
+local coding agent a request pointing to the staged files. Paste it into the
+agent working on this client. The app never installs upstream files directly,
+uploads your build or starts a paid AI job. A downloaded review is not an
+installed update. Use a tested custom release to upgrade.
+Do not redistribute your used folder. It may contain private imports, settings,
+account data, builds and local assistant messages.
+
+The launcher enables a local file-based bridge. Scripts with access to this
+folder can read or edit the open build. Keep the folder private and run only
+trusted scripts. For a fresh release folder without the bridge, run the game
+planner executable in runtime directly from that folder before using the launcher.
+For an agent, open More > Agent guide and use Copy for agent. The complete
+command reference is in ASSISTANT_CLIENT.md. POE2_TRADE_HANDOFF.md covers
+trade comparisons. Neither a live market feed nor an AI model is bundled.
+
+For a bug report include the release name, steps, selected scope and settings,
+expected and actual result, and a redacted error message. Remove account data,
+tokens, private notes and personal paths. Never send your entire client folder.
